@@ -1,0 +1,92 @@
+\documentclass{article}
+
+% Packages
+\usepackage{amsmath, amsfonts, amssymb, amsthm, bm, bbm, comment} 
+\usepackage{enumerate, graphicx, xcolor, tcolorbox, hyphenat, circledsteps}
+\usepackage[shortlabels]{enumitem}
+\usepackage{url, hyperref}
+\hypersetup{
+	colorlinks   = true,
+	urlcolor     = cyan,
+	linkcolor    = red,
+	citecolor    = black
+}
+
+% Formatting
+\usepackage[a4paper, noheadfoot, scale={0.7,0.8}]{geometry}
+\title{Wk 9 Supervision Problems 1}
+\author{Luca Bollini}
+\date{1 December 2026}
+\hyphenpenalty=10000
+
+% Commands
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ddt}[1]{\frac{d}{d#1}}
+\newcommand{\ddttwo}[1]{\frac{d^2}{d#1^2}}
+\newcommand{\ts}{\thinspace}
+
+% Colours
+\newtcolorbox{questionbox}{
+	colframe=black, 
+	colback=white, 
+	boxrule=0.2mm,
+	arc=0mm,
+}
+
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\huge{\textbf{2D Linear Systems of ODEs}}
+\end{center}
+
+Consider the ODE system
+\[
+\begin{cases}
+    \ddt t x_1(t) = x_1(t)+(2\gamma-1)x_2(t), \\
+    \ddt t x_2(t) = 2x_1(t)-3x_2(t).
+\end{cases}
+\]
+
+\begin{enumerate}[(i)]
+    \item Write the system in the form
+    \[
+    \ddt t\bm x(t) = A\bm x(t)
+    \]
+    where $\bm x (t) = 
+    \begin{pmatrix}
+        x_1(t)\\ x_2(t)
+    \end{pmatrix}$,
+    and determine the eigenvalues of $A$ in terms of $\gamma$.
+    \item Sketch three different phase portraits for when $\gamma=-1$, $\gamma=0$, and $\gamma=1$.
+    \item What are all the values of $\gamma$ for which the origin is a stable fixed point?
+\end{enumerate}
+
+\begin{center}
+\huge{\textbf{Modular Arithmetic}}
+\end{center}
+
+\begin{enumerate}
+    \item Compute $2^{50}$ modulo $7$.
+    \item Find all values $x$ such that $x^2\equiv 4$ modulo $11$.
+    \item Find the last digit of $7^{2026}$.
+    \item Solve the system
+    \begin{align*}
+        x\equiv 2 &~(\text{mod } 3),\\
+        x\equiv 4 &~(\text{mod } 5),\\
+        x\equiv 5 &~(\text{mod } 14),
+    \end{align*}
+    using the Chinese Remainder Theorem.
+    \item Let $p$ and $q$ be distinct prime numbers. Prove that
+    \[
+    p^{q-1} + q^{p-1} \equiv 1 ~(\text{mod }pq).
+    \]
+\end{enumerate}
+
+
+\end{document}

@@ -1,0 +1,185 @@
+\documentclass[12pt,a4paper]{article}
+
+% Packages
+\usepackage{amsmath, amsfonts, amssymb, amsthm, bm, bbm, comment} 
+\usepackage{enumerate, graphicx, xcolor, hyphenat, circledsteps}
+\usepackage[shortlabels]{enumitem}
+\usepackage{url, hyperref}
+\hypersetup{
+	colorlinks   = true,
+	urlcolor     = cyan,
+	linkcolor    = red,
+	citecolor    = black
+}
+
+% Formatting
+\usepackage[a4paper, noheadfoot, scale={0.7,0.8}]{geometry}
+\title{Model Solution}
+\author{Luca Bollini}
+\date{November 2026}
+\hyphenpenalty=10000
+
+% Commands
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ddt}[1]{\frac{d}{d#1}}
+\newcommand{\ddttwo}[1]{\frac{d^2}{d#1^2}}
+\newcommand{\ts}{\thinspace}
+
+% Colours
+\usepackage[most]{tcolorbox}
+\newtcolorbox{questionbox}{
+	colframe=black, 
+	colback=white, 
+	boxrule=0.2mm,
+	arc=0mm,
+}
+
+\definecolor{winered}{HTML}{B52F52}
+\definecolor{palered}{HTML}{FED1DD}
+
+\definecolor{lightorange}{HTML}{FFF0E1}
+\definecolor{orange}{HTML}{EE8000}
+
+\definecolor{darkyellow}{HTML}{E0B013}
+\definecolor{paleyellow}{HTML}{FFF5D3}
+
+\definecolor{darkgreen}{HTML}{499C7A}
+\definecolor{palegreen}{HTML}{CDF8E2}
+
+\definecolor{darkblue}{HTML}{0072bb}
+\definecolor{paleblue}{HTML}{bcd4e6}
+
+\definecolor{lilac}{HTML}{F7E0FD}
+\definecolor{purple}{HTML}{7C438C}
+
+% Custom Colour Boxes
+\newtcolorbox{redbox}[1]{
+	colframe=winered, 
+	colback=palered,
+	boxrule=1pt,
+	title = \underline{#1},
+	fonttitle=\bfseries}
+\newtcolorbox{orangebox}[1]{
+	colframe=orange, 
+	colback=lightorange,
+	boxrule=1pt,
+	title = \underline{#1},
+	fonttitle=\bfseries}
+\newtcolorbox{yellowbox}[1]{
+	colframe=darkyellow, 
+	colback=paleyellow,
+	boxrule=1pt,
+	title = \underline{#1},
+	fonttitle=\bfseries}
+\newtcolorbox{greenbox}[1]{
+	colframe=darkgreen, 
+	colback=palegreen,
+	boxrule=1pt,
+	title = \underline{#1},
+	fonttitle=\bfseries,
+    breakable}
+\newtcolorbox{bluebox}[1]{
+	colframe=darkblue, 
+	colback=paleblue,
+	boxrule=1pt,
+	title = \underline{#1},
+	fonttitle=\bfseries}   
+\newtcolorbox{purplebox}[1]{
+	colframe=purple, 
+	colback=lilac,
+	boxrule=1pt,
+	title = \underline{#1},
+	fonttitle=\bfseries}
+
+\begin{document}
+\maketitle
+
+Q1. from Week 8 Problems 2.
+
+\begin{questionbox}
+    The function $y(x)$ is the solution to the ODE
+    \[
+    x^2\frac{d^2y}{dx^2} + x\frac{dy}{dx} - (1-\eps x^2)y = 0
+    \]
+    subject to $y(0) = a<\infty$ and $y(1)=1+\eps^2$. The parameter $\eps$ is considered to be very small ($\eps<<1$). Using an asymptotic expansion of the form
+    \[
+    y(x) \sim y_0(x) + \eps y_1(x) + \eps^2 y_2(x) + \cdots
+    \]
+    as $\eps\to 0$, determine the first three terms in the expansion.
+\end{questionbox}
+
+\begin{greenbox}{Comparing magnitudes}
+    The main intuition behind asymptotics is comparing terms of a similar size. We define the following commonly used notation known as \emph{Landau symbols} (or, colloquially, ``Big-O notation'':
+
+    \begin{itemize}
+        \item $f(\eps) = O(g(\eps))$ as $\eps\to 0$ means
+        \[
+        \lim\limits_{\eps\to0}\frac{f(\eps)}{g(\eps)} =  C 
+        \]
+        for some constant $C<\infty$. Intuitively, \emph{$f$ is no bigger than $g$ for $\eps<<1$}.
+        \item $f(\eps) = \Omega(g(\eps))$ as $\eps\to 0$ means
+        \[
+        \lim\limits_{\eps\to0}\frac{g(\eps)}{f(\eps)} =  C 
+        \]
+        for some constant $C<\infty$. Intuitively, \emph{$f$ is no smaller than $g$ for $\eps<<1$}.
+        \item $f(\eps) = \Theta(g(\eps))$ as $\eps\to 0$ means
+        \[
+        \lim\limits_{\eps\to0}\frac{f(\eps)}{g(\eps)} =  C 
+        \]
+        for some constant $0<C<\infty$. Intuitively, \emph{$f$ is the same size as $g$ for $\eps<<1$}.
+    \end{itemize}
+    
+    The main idea is that in an equation containing multiple different magnitudes, the coefficients of terms with the same magnitudes must match up. For example, if
+    \[
+    A\eps + B\eps^2+C\eps^4 = O(\eps^3) \text{ as } \eps\to 0,
+    \]
+    then we must have $A=B=0$, otherwise, the first two terms would dominate the left hand side, and equality could never hold. We would not, however, be able to determine $C$, since $\eps^4=O(\eps^3)$.
+\end{greenbox}
+
+To solve the problem, substitute the proposed asymptotic expansion into the equation to get
+\[
+    x^2\big(y_0'' + \eps y_1'' + \eps^2 y_2''\big) + x\big(y_0' + \eps y_1'(x) + \eps^2 y_2'\big) - (1-\eps x^2)\big(y_0 + \eps y_1 + \eps^2 y_2\big) = O(\eps^3)
+\]
+and collect terms of similar magnitude:
+\[
+\big(x^2y_0'' + xy_0'-y_0\big) + \eps\big(x^2y_1'' + xy_1'-y_1 + x^2y_0 \big) + \eps^2\big(x^2y_2'' + xy_2'-y_2+x^2y_1\big) + \eps^3x^2y_2 = O(\eps^3).
+\]
+
+Now, because the final term on the left is already $\Theta(\eps^3)$ (order $\eps^3$), we can remove it from consideration. The other terms, which are $\Theta(1), \Theta(\eps)$, and $\Theta(\eps^2)$ are bigger than $O(\eps^3)$, so their coefficients must be zero. In other words, we must have
+\begin{align}
+    x^2y_0'' + xy_0'-y_0 &= 0,\label{eq:1}\\
+    x^2y_1'' + xy_1'-y_1 + x^2y_0 &= 0,\label{eq:2}\\
+    x^2y_2'' + xy_2'-y_2+x^2y_1 &= 0,\label{eq:3}
+\end{align}
+which we can solve to determine $y_0, y_1$, and $y_2$.
+
+To solve \eqref{eq:1}, try setting $y_0(x) = Cx^r$ and find
+\begin{gather*}
+    r(r-1)Cx^r + rCx^r-Cx^r=0,\\
+r^2-1=0,
+\end{gather*}
+so $r=\pm1$ and $y_0(x)=Ax+B\frac1x$. Using the boundary conditions at $\Theta(1)$, that is $y_0(0)=a<\infty$, $y_0(1)=1$, we find $B=0, A=1$, so $y_0(x)=x$.
+
+Next, for \eqref{eq:2}, try $y_1(x)=Cx^r$ and get
+\begin{gather*}
+    r(r-1)Cx^r + rCx^r-Cx^r+x^3=0,\\
+    (r^2-1)Cx^r=-x^3,
+\end{gather*}
+so $r=3$, $C=-\frac18$, and $y_1(x)=Ax+B\frac1x-\frac18x^3$. Using the boundary conditions at $\Theta(\eps)$, that is $y_0(0)=a<\infty$, $y_0(1)=0$, we find $B=0, A=\frac18$, so $y_1(x)=\frac18(x-x^3)$.
+
+Lastly, solve \eqref{eq:3} by trying (you guessed it) $y_2(x)=Cx^r$ and find
+\begin{gather*}
+    r(r-1)Cx^r + rCx^r-Cx^r+\frac18x^2(x-x^3)= 0,\\
+    (r^2-1)Cx^r = -\frac18x^3 +\frac18x^5,
+\end{gather*}
+which in the same way as before yields $r=3, C=-\frac1{64}$ and $r=5,C=\frac1{192}$. Therefore $y_2(x) = Ax+B\frac1x-\frac1{64}x^3+\frac1{192}x^5$, whereupon inserting the boundary conditions at $\Theta(\eps^2)$, that is $y_2(0)=a<\infty, y_2(1)=1$, we must have $B=0, A=\frac{97}{96}$, so $y_2(x) = \frac{96}{97}x-\frac1{64}x^3+\frac1{192}x^5$.
+
+We conclude that the first three terms in the asymptotic expansion for $y(x)$ are
+\[
+    y(x) \sim x + \frac\eps8 \big(x-x^3\big) + \eps^2\left(\frac{96}{97}x-\frac1{64}x^3+\frac1{192}x^5\right) + \cdots
+\]
+\end{document}
